@@ -2,11 +2,19 @@
 name = "esp-csi-cli-rs"
 version = "0.10.2"
 edition = "2024"
-# This crate is firmware, not a library or a host application: the build product
-# is an image flashed to an ESP32, so there is nothing for a crates.io consumer
-# to depend on. It ships as source plus a git tag. The library it drives,
-# `esp-csi-rs`, is the published artifact.
-publish = false
+authors = ["theembeddedrustacean", "stacks-of-data", "Abdullah-Alawad", "modatt"]
+description = "Interactive firmware CLI for Wi-Fi Channel State Information (CSI) collection on ESP32, ESP32-C3, ESP32-C5, ESP32-C6 and ESP32-S3, built on esp-csi-rs"
+keywords = ["embedded", "esp32", "wifi", "csi", "cli"]
+categories = ["embedded", "no-std", "command-line-utilities"]
+readme = "README.md"
+documentation = "https://github.com/csi-rs/esp-csi-cli-rs/tree/master/docs"
+repository = "https://github.com/csi-rs/esp-csi-cli-rs"
+license = "Apache-2.0"
+# This crate is firmware: the build product is an image flashed to an ESP32, not something a crates.io
+# consumer depends on. It is published so the source of each release is on crates.io; the flashable
+# images are attached to the GitHub release. Building it needs a chip feature, the matching `--target` and
+# the `esp` toolchain (see the README), and `cargo install` on its own does not select them.
+exclude = ["**/.DS_Store", ".cachebro/*", ".claude/*", ".cursor/*", ".vscode/*", "assets/*"]
 
 [features]
 default = ["no-std", "println", "auto", "statistics"]
