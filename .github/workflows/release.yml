@@ -52,7 +52,7 @@ jobs:
         with:
           default: false
           buildtargets: ${{ matrix.chip.feature }}
-          version: 1.93.0.0
+          version: 1.95.0.0
         env:
           RUSTUP_PERMIT_COPY_RENAME: 1
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN || github.token }}
