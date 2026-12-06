@@ -569,14 +569,23 @@ async fn main(spawner: Spawner) -> ! {
         }
 
         // Forced UART
+        // Route UART0 to its default pins, as the ESP32 block above does. Without
+        // with_rx/with_tx, esp-hal ties RX high and leaves TX unrouted on the C6, S3 and C5, so the
+        // CLI neither hears commands nor reaches the devboard's UART bridge.
         #[cfg(feature = "uart")]
         {
-            Uart::new(
+            let uart = Uart::new(
                 peripherals.UART0,
                 esp_hal::uart::Config::default().with_baudrate(UART_BAUD),
             )
-                .unwrap()
-                .into_async()
+                .unwrap();
+            #[cfg(feature = "esp32c6")]
+            let uart = uart.with_rx(peripherals.GPIO17).with_tx(peripherals.GPIO16);
+            #[cfg(feature = "esp32s3")]
+            let uart = uart.with_rx(peripherals.GPIO44).with_tx(peripherals.GPIO43);
+            #[cfg(feature = "esp32c5")]
+            let uart = uart.with_rx(peripherals.GPIO12).with_tx(peripherals.GPIO11);
+            uart.into_async()
         }
 
         // Runtime Auto-Detection
