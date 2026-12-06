@@ -863,7 +863,7 @@ dependencies = [
 
 [[package]]
 name = "esp-csi-cli-rs"
-version = "0.10.1"
+version = "0.10.2"
 dependencies = [
  "embassy-executor",
  "embassy-futures",
@@ -887,9 +887,9 @@ dependencies = [
 
 [[package]]
 name = "esp-csi-rs"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "571c9e75bb4120c1be3a45ad8d595fd53455de70f1208721ffa11042594db990"
+checksum = "1a8c63860571b7968aff10cfaac6da71f2e93ad6d03f52122a66502c9ff34c94"
 dependencies = [
  "cobs",
  "defmt 1.1.1",

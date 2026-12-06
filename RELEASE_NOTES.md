@@ -1,5 +1,24 @@
 # Release Notes
 
+## v0.10.2
+
+Picks up **esp-csi-rs 0.13.1** and fixes the forced-UART console on the RISC-V chips.
+
+### The forced-UART console works on the C6, S3 and C5
+
+- The `uart` build created UART0 without routing its pins. Only the ESP32 block did, and
+  esp-hal ties RX high and leaves TX unrouted otherwise. On a C6 devboard's UART bridge the CLI
+  printed nothing readable and took no commands. UART0 now uses its default pins: GPIO17/16 on the
+  C6, GPIO44/43 on the S3 and GPIO12/11 on the C5. The USB-Serial-JTAG and auto builds are
+  unchanged.
+
+### Changes from esp-csi-rs 0.13.1
+
+- `q` now ends a timed ESP-NOW run early. The CLI used to stay locked until `--duration` ran out
+  when RX was enabled on the async-logging path.
+- A lower idle draw in the ESP-NOW initiator, the simplex peer's RX-only phase and the station's
+  ICMP flood. See the esp-csi-rs changelog for the measured effect of each.
+
 ## v0.10.1
 
 ### Classic ESP32 boards of every silicon revision boot
